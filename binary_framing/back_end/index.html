@@ -1,0 +1,26 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>binary framing</title>
+</head>
+<body>
+<button>fetch</button>
+<script>
+  const btn = document.querySelector('button')
+  const origin = 'https://localhost:3000'
+  btn.addEventListener('click', () => {
+    const urls = [
+      `${origin}/api/data1`,
+      `${origin}/api/data2`,
+      `${origin}/api/data3`,
+    ]
+    Promise
+      .all(urls.map(url => fetch(url).then(res => res.json())))
+      .then((data) => {
+        console.log(data)
+      })
+  })
+</script>
+</body>
+</html>
