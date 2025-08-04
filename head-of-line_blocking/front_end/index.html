@@ -1,0 +1,24 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <title>head-of-line blocking</title>
+</head>
+<body>
+<button>fetch</button>
+<script>
+  const btn = document.querySelector('button')
+  const baseUrl = 'http://localhost:3000'
+  btn.addEventListener('click', () => {
+    fetch(`${baseUrl}/slow`).then(() => {
+      console.log('slow response')
+    })
+    for(let i = 0; i < 5; i++) {
+      fetch(`${baseUrl}/fast`).then(() => {
+        console.log('fast response')
+      })
+    }
+  })
+</script>
+</body>
+</html>
